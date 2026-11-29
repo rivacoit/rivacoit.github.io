@@ -1005,6 +1005,65 @@ button:focus-visible {
   transform: rotate(-11deg) translateY(-4px);
 }
 
+/* Magnifying glass over a Wireshark packet details pane */
+.art-wire {
+  position: absolute;
+  right: -18%;
+  bottom: -4px;
+  width: 64%;
+  height: 82%;
+  pointer-events: none;
+}
+
+.art-wire-pane {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 8px 0 14px;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: #222;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+
+.art-wire-row {
+  padding-left: calc(10px + var(--indent) * 13px);
+}
+
+.art-wire-row i {
+  display: inline-block;
+  width: 12px;
+  color: #888;
+  font-style: normal;
+}
+
+/* Wireshark's highlight for the selected row */
+.art-wire-row.is-selected {
+  background: #7eb4f2;
+}
+
+.art-wire-glass {
+  position: absolute;
+  left: 19%;
+  bottom: 30%;
+  width: 50%;
+  height: auto;
+  aspect-ratio: 1;
+  transition: transform 160ms ease;
+}
+
+.bento-tile:hover .art-wire-glass {
+  transform: translate(-4px, -4px) rotate(-6deg);
+}
+
 .art-tag {
   transition: transform 160ms ease;
 }
@@ -1049,11 +1108,25 @@ button:focus-visible {
     width: 76%;
     height: 150px;
   }
+
+  .art-wire {
+    top: 56px;
+    right: -22%;
+    bottom: auto;
+    width: 96%;
+    height: 225px;
+  }
+
+  /* The packet pane is taller than the name tag, so this tile needs more room above its text. */
+  .bento-tile.has-art:has(.art-wire) {
+    min-height: 500px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bento-tile,
-  .art-tag {
+  .art-tag,
+  .art-wire-glass {
     transition: none;
   }
 }
@@ -1176,6 +1249,33 @@ button:focus-visible {
   height: auto;
   border: var(--line);
   border-radius: 14px;
+}
+
+/* Tables scroll sideways on narrow screens instead of squeezing the code. */
+.post-body table {
+  display: block;
+  overflow-x: auto;
+  margin: 0 0 1.15em;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.post-body th,
+.post-body td {
+  padding: 8px 14px 8px 0;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-body th {
+  border-bottom: var(--line);
+  font-weight: 700;
+}
+
+.post-body td code {
+  white-space: nowrap;
 }
 
 .post-footer {

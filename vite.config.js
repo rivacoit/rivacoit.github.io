@@ -11,6 +11,10 @@ export default defineConfig({
         main: resolve(import.meta.dirname, "index.html"),
         writing: resolve(import.meta.dirname, "writing/index.html"),
         "names-can-be-deceiving": resolve(import.meta.dirname, "writing/names-can-be-deceiving/index.html"),
+        "what-tcp-fingerprinting-can-tell-you": resolve(
+          import.meta.dirname,
+          "writing/what-tcp-fingerprinting-can-tell-you/index.html",
+        ),
       },
     },
   },

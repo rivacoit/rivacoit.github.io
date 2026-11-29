@@ -4,6 +4,15 @@
 // art picks the little graphic drawn on the tile (see ART in src/Writing.jsx).
 export const POSTS = [
   {
+    href: "/writing/what-tcp-fingerprinting-can-tell-you/",
+    title: "What TCP fingerprinting can tell you",
+    subtitle: "Running JA4T on a lab network",
+    date: "November 2026",
+    tone: "sky",
+    size: "half",
+    art: "magnifier",
+  },
+  {
     href: "/writing/names-can-be-deceiving/",
     title: "Names can be deceiving",
     subtitle: "You can’t tell what a shell command does from its name",

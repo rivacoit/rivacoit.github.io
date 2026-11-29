@@ -1,17 +1,33 @@
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Arrow, CopyEmail, GITHUB, Pill } from "./shared.jsx";
 import { POSTS } from "./posts/index.js";
-import body from "./posts/names-can-be-deceiving.md?raw";
 
-const post = POSTS.find((p) => p.href === "/writing/names-can-be-deceiving/");
+// Every post's markdown, keyed by slug (its file name without .md).
+const BODIES = Object.fromEntries(
+  Object.entries(import.meta.glob("./posts/*.md", { query: "?raw", import: "default", eager: true })).map(
+    ([path, text]) => [path.slice("./posts/".length, -".md".length), text],
+  ),
+);
+
+// The page's URL picks the post. /writing/<slug>/ shows src/posts/<slug>.md.
+const slug = window.location.pathname.split("/").filter(Boolean)[1];
+const post = POSTS.find((p) => p.href === `/writing/${slug}/`);
+const body = BODIES[slug];
+
+// Tables, for posts that have them. Single ~ stays literal, so paths like ~/.npm don't turn into strikethrough.
+const REMARK_PLUGINS = [[remarkGfm, { singleTilde: false }]];
 
 // Real pixel sizes, so the page doesn't jump while screenshots load.
 const IMAGE_SIZES = {
-  "git-hook.webp": [1340, 810],
-  "find-delete.webp": [1294, 480],
-  "npm-install.webp": [2000, 999],
-  "rm-rf.webp": [752, 234],
-  "script.webp": [788, 356],
+  "/writing/names-can-be-deceiving/git-hook.webp": [1340, 810],
+  "/writing/names-can-be-deceiving/find-delete.webp": [1294, 480],
+  "/writing/names-can-be-deceiving/npm-install.webp": [2000, 999],
+  "/writing/names-can-be-deceiving/rm-rf.webp": [752, 234],
+  "/writing/names-can-be-deceiving/script.webp": [788, 356],
+  "/writing/what-tcp-fingerprinting-can-tell-you/windows-syn-options.webp": [1070, 666],
+  "/writing/what-tcp-fingerprinting-can-tell-you/old-vs-new.webp": [1529, 336],
+  "/writing/what-tcp-fingerprinting-can-tell-you/handshake.webp": [1565, 100],
 };
 
 const components = {
@@ -22,7 +38,7 @@ const components = {
     </a>
   ),
   img: ({ src, alt }) => {
-    const [width, height] = IMAGE_SIZES[src.split("/").pop()] ?? [];
+    const [width, height] = IMAGE_SIZES[src] ?? [];
     return <img src={src} alt={alt} width={width} height={height} loading="lazy" />;
   },
 };
@@ -46,7 +62,9 @@ export default function Post() {
           <p className="post-subtitle">{post.subtitle}</p>
         </header>
         <div className="post-body">
-          <Markdown components={components}>{body}</Markdown>
+          <Markdown components={components} remarkPlugins={REMARK_PLUGINS}>
+            {body}
+          </Markdown>
         </div>
       </article>
 
