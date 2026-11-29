@@ -1,0 +1,63 @@
+src/index.css
+  s_bd4f087a27695d::t_5ef421c32143ab 1010,1015-1017,1019-1021,1025,1027-1028,1030,1035-1036,1039-1040,1046-1052,1054,1060-1062,1065-1066
+  s_bd4f087a27695d::t_a4746fcce18ce3 1111-1112,1115-1116,1123
+  s_bd4f087a27695d::t_260fb9ac2f5a7e 1113-1114,1117-1122
+  s_bd4f087a27695d::t_319b6eecfd324e 1128
+  s_bd4f087a27695d::t_7e3b8e6f206e09 1254-1280
+  s_bd4f087a27695d::t_aac08e51348894 1011-1013,1023,1055-1057
+  s_bd4f087a27695d::t_f8bfc994cf85ca 1008-1009
+  s_bd4f087a27695d::t_7604d47f503dcc 1014
+  s_bd4f087a27695d::t_980ffc0c4015b5 1018
+  s_bd4f087a27695d::t_2fdeed36d40a8e 1022
+  s_bd4f087a27695d::t_077f763197375f 1024
+  s_bd4f087a27695d::t_3192cb846f00fd 1026
+  s_bd4f087a27695d::t_04d0fbda0386fc 1029
+  s_bd4f087a27695d::t_43620dbb3d058d 1031-1034
+  s_bd4f087a27695d::t_bf135813400c99 1037-1038
+  s_bd4f087a27695d::t_449856bc6b90ec 1041-1045
+  s_bd4f087a27695d::t_f7a90ec846c3ae 1053
+  s_bd4f087a27695d::t_c5213b41c720cf 1058-1059
+  s_bd4f087a27695d::t_25c40957bdc89d 1063-1064
+  s_bd4f087a27695d::t_cf9f2b03a13350 1129
+src/posts/index.js
+  s_bd4f087a27695d::t_de25b97f8b2e9f 9
+  s_bd4f087a27695d::t_31cd4d9a0d9c3d 13
+  s_bd4f087a27695d::t_96488aff191eb8 7-8,10-12,14
+  s_bd4f087a27695d::t_b9c41b67d30bba 6
+src/posts/what-tcp-fingerprinting-can-tell-you.md
+  s_bd4f087a27695d::t_3458bd5a465eff 1-96
+package.json
+  s_bd4f087a27695d::t_10e67863271d2d 17-18
+src/Post.jsx
+  s_bd4f087a27695d::t_0ca6562ad151c1 41
+  s_bd4f087a27695d::t_d359ccfa17aab8 2,6-19,23-30
+  s_bd4f087a27695d::t_fe1272f1dc5e80 65-67
+vite.config.js
+  s_bd4f087a27695d::t_5edb56b125df33 14-17
+src/Writing.jsx
+  s_bd4f087a27695d::t_64e1346399feeb 50-52
+  s_bd4f087a27695d::t_4b0f5087aed51b 43-44
+  s_bd4f087a27695d::t_9fb33e07492412 29-42,45-46,48-49,53-56,58-69,76
+  s_bd4f087a27695d::t_83d6c8f40306a6 47,57,70-73
+writing/what-tcp-fingerprinting-can-tell-you/index.html
+  s_bd4f087a27695d::t_b43c3dd836f193 1-13,15-19,21-23,25-26,28-35
+  s_bd4f087a27695d::t_426e4d5c7b61c7 14,20,24,27
+package-lock.json
+  s_bd4f087a27695d::t_8b5254271bc8cc 13-14,2659-2696,2721-2823,3036-3156,3973-3990,4024-4038
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9f815ed7a56ebbdb73c3bc81138987f3ccbb19c9",
+  "prompts": {},
+  "sessions": {
+    "s_bd4f087a27695d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "99344b59-8a3f-4504-8338-98a8acff36df",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Victoria <71730718+rivacoit@users.noreply.github.com>"
+    }
+  }
+}
