@@ -1,0 +1,30 @@
+assets/main-DwQSiBmD.js
+  h_1305187193789b 1
+assets/post-BebjAOrT.js
+  h_1305187193789b 1
+assets/posts-DetXeAiF.js
+  h_1305187193789b 1
+assets/shared-D_vH8Zt6.css
+  h_1305187193789b 1
+assets/writing-DfSYwUYH.js
+  h_1305187193789b 1
+index.html
+  h_1305187193789b 77-79
+writing/index.html
+  h_1305187193789b 29-32
+writing/names-can-be-deceiving/index.html
+  h_1305187193789b 30-33
+writing/what-tcp-fingerprinting-can-tell-you/index.html
+  h_1305187193789b 30-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f487549f62aeb2ca9d2d9d527c5f29a1eaa5db9d",
+  "prompts": {},
+  "humans": {
+    "h_1305187193789b": {
+      "author": "Victoria <71730718+rivacoit@users.noreply.github.com>"
+    }
+  }
+}
