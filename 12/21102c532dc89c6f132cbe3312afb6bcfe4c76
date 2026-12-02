@@ -1,0 +1,23 @@
+assets/post-BcRibpo6.js
+  s_bd4f087a27695d::t_1d223d72868873 198
+writing/names-can-be-deceiving/index.html
+  s_bd4f087a27695d::t_169629d26cded5 32
+writing/what-tcp-fingerprinting-can-tell-you/index.html
+  s_bd4f087a27695d::t_ce0d776db5e647 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1221102c532dc89c6f132cbe3312afb6bcfe4c76",
+  "prompts": {},
+  "sessions": {
+    "s_bd4f087a27695d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "99344b59-8a3f-4504-8338-98a8acff36df",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Victoria <71730718+rivacoit@users.noreply.github.com>"
+    }
+  }
+}
