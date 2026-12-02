@@ -195,7 +195,7 @@ With that, the Linux machine on the VPN and the same one in lab merge into one f
 
 ## A fix I sent back
 
-FoxIO's script for building the plugin against an installed Wireshark doesn't work with the Wireshark package Debian and Ubuntu ship, because the package doesn't include a file the script looks for. I added a fallback that uses the file the package does include and opened [a PR](https://github.com/FoxIO-LLC/ja4/pull/346).
+FoxIO's script for building the plugin against an installed Wireshark failed on Ubuntu, and at first I thought the Wireshark package was missing a file the script needs. I opened [a PR](https://github.com/FoxIO-LLC/ja4/pull/346) adding a fallback. A maintainer asked why I didn't just install \`wireshark-dev\`, which has that file. They were right, I'd only installed \`libwireshark-dev\`. But when I tried it, the build still failed, because it also needs \`libxxhash-dev\`, which \`wireshark-dev\` doesn't pull in. So the PR turned into documentation for the build and the two packages it needs, and it got merged.
 
 ## Open questions
 
