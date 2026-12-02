@@ -1,0 +1,20 @@
+src/posts/names-can-be-deceiving.md
+  s_8b94c698c75fa6::t_c949a379e55ded 73-80
+  s_8b94c698c75fa6::t_2b09e06b791a9a 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "03c0cfa07aab3b291f79da221e0252eac0d7cd4a",
+  "prompts": {},
+  "sessions": {
+    "s_8b94c698c75fa6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e0f3d22-825e-4752-9cb6-d5eed56db974",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Victoria <71730718+rivacoit@users.noreply.github.com>"
+    }
+  }
+}
