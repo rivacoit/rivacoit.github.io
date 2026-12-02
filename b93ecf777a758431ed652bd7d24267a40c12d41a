@@ -1,0 +1,19 @@
+src/posts/what-tcp-fingerprinting-can-tell-you.md
+  s_bd4f087a27695d::t_446afc1c36ec1d 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b93ecf777a758431ed652bd7d24267a40c12d41a",
+  "prompts": {},
+  "sessions": {
+    "s_bd4f087a27695d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "99344b59-8a3f-4504-8338-98a8acff36df",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Victoria <71730718+rivacoit@users.noreply.github.com>"
+    }
+  }
+}
