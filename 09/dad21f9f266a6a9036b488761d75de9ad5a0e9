@@ -1,0 +1,33 @@
+src/posts/index.js
+  s_10c7ead24a19e3::t_0405e4907c0ab3 5,15
+src/index.css
+  s_10c7ead24a19e3::t_1de9641e430978 368-371
+  s_10c7ead24a19e3::t_5395b0e8207ba0 393-397
+  s_10c7ead24a19e3::t_b3839b96c4ca8b 869-908
+  s_10c7ead24a19e3::t_fb76d6bf3ed305 1136,1138-1139,1161-1162,1167,1172,1174,1176,1184-1200
+  s_10c7ead24a19e3::t_f680a186e2e923 388-392
+  s_10c7ead24a19e3::t_6b4643cadb8cb0 18
+src/App.jsx
+  s_10c7ead24a19e3::t_3aac3cae656366 9,11-17
+  s_10c7ead24a19e3::t_751947b7c4bb65 154-165
+src/Writing.jsx
+  s_10c7ead24a19e3::t_4ec2c40c077cf7 1,4-14
+  s_10c7ead24a19e3::t_a23262745a19d1 113-114,117-127,134
+  s_10c7ead24a19e3::t_a168765a500294 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "09dad21f9f266a6a9036b488761d75de9ad5a0e9",
+  "prompts": {},
+  "sessions": {
+    "s_10c7ead24a19e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2b91603-fead-4662-8298-a15518acdd4b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Victoria <71730718+rivacoit@users.noreply.github.com>"
+    }
+  }
+}
