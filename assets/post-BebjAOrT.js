@@ -1,4 +1,4 @@
-import{a as e,c as t,d as n,l as r,n as i,o as a,r as o,s,t as c,u as l}from"./shared-dfS-kIYX.js";import{t as u}from"./posts-C3e_M9fZ.js";var d=t(),f=s(),p=a(),m=`Coding agents like Claude Code and Devin run shell commands constantly, like \`git commit\`, \`npm install\`, and \`rm -rf build/\`. Something has to decide which of those commands are allowed to run. Today, that decision is made in one of three ways:
+import{a as e,c as t,d as n,l as r,n as i,o as a,r as o,s,t as c,u as l}from"./shared-DUXG1u9e.js";import{t as u}from"./posts-DetXeAiF.js";var d=t(),f=s(),p=a(),m=`Coding agents like Claude Code and Devin run shell commands constantly, like \`git commit\`, \`npm install\`, and \`rm -rf build/\`. Something has to decide which of those commands are allowed to run. Today, that decision is made in one of three ways:
 
 1. **Allowlist by name.** "\`git\` is fine, \`rm\` needs approval."
 2. **Ask the human every time.** But people get tired and start approving everything.
