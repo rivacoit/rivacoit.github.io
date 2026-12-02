@@ -1,5 +1,17 @@
-import { Arrow } from "./shared.jsx";
+import { Arrow, Pill } from "./shared.jsx";
 import { POSTS } from "./posts/index.js";
+
+// Git's merge symbol, for the merged-PR pill.
+function MergeIcon() {
+  return (
+    <svg className="merge-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="7" cy="5" r="2.4" />
+      <circle cx="7" cy="19" r="2.4" />
+      <circle cx="17" cy="12" r="2.4" />
+      <path d="M7 7.4 V16.6 M7 7.4 C7 10.5 9.5 12 14.6 12" />
+    </svg>
+  );
+}
 
 // "HELLO my name is git" sticker on top of the terminal showing what it really did.
 function NameTagArt() {
@@ -98,17 +110,28 @@ export default function Writing() {
           const Art = ART[p.art];
           return (
             <li key={p.href} className={`bento-${p.size ?? "half"}`}>
-              <a className={`bento-tile tone-${p.tone}${Art ? " has-art" : ""}`} href={p.href}>
+              {/* The title link stretches over the whole tile (see .bento-link), so the PR pill can be its own link on top. */}
+              <div className={`bento-tile tone-${p.tone}${Art ? " has-art" : ""}`}>
                 <span className="bento-text">
                   <span className="bento-date">{p.date}</span>
-                  <span className="bento-title">{p.title}</span>
+                  {p.pr && (
+                    <span className="bento-extra">
+                      <Pill href={p.pr.href} variant="small">
+                        <MergeIcon />
+                        {p.pr.label} <Arrow />
+                      </Pill>
+                    </span>
+                  )}
+                  <a className="bento-title bento-link" href={p.href}>
+                    {p.title}
+                  </a>
                   <span className="bento-subtitle">{p.subtitle}</span>
                 </span>
                 {Art && <Art />}
                 <span className="bento-arrow">
                   <Arrow />
                 </span>
-              </a>
+              </div>
             </li>
           );
         })}

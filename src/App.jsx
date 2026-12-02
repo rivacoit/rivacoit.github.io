@@ -6,7 +6,15 @@ import { Arrow, CopyEmail, GITHUB, LINKEDIN, Pill } from "./shared.jsx";
 /* ------------------------------------------------------------------ */
 
 // `tone` picks the pill color; each org keeps its color everywhere.
+// Leave `bullets` out and the row shows without the +/− toggle.
 const EXPERIENCE = [
+  {
+    id: "apple",
+    org: "Apple CoreOS",
+    role: "Incoming Intern",
+    date: "Summer 2027",
+    tone: "silver",
+  },
   {
     id: "esrg",
     org: "Stanford Empirical Security Research Group",
@@ -143,6 +151,18 @@ const TOOLKIT = [
 /* ------------------------------------------------------------------ */
 
 function Role({ item, open, onToggle }) {
+  if (!item.bullets?.length) {
+    return (
+      <li className={`role tone-${item.tone}`}>
+        <div className="role-head is-static">
+          <span className="role-org">{item.org}</span>
+          <span className="role-meta">
+            {item.role} · {item.date}
+          </span>
+        </div>
+      </li>
+    );
+  }
   return (
     <li className={`role tone-${item.tone}${open ? " is-open" : ""}`}>
       <button type="button" className="role-head" aria-expanded={open} aria-controls={`role-${item.id}`} onClick={onToggle}>

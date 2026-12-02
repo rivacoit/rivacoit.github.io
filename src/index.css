@@ -15,6 +15,7 @@
   --lime: #dcedb4;
   --aqua: #b9ecef;
   --rose: #e7639a;
+  --silver: #e3e6ec;
   --line: 1.5px solid var(--ink);
   --radius-card: 28px;
   color-scheme: light;
@@ -364,6 +365,10 @@ button:focus-visible {
   background: var(--lime);
 }
 
+.tone-silver {
+  background: var(--silver);
+}
+
 .role-head {
   width: 100%;
   display: flex;
@@ -378,6 +383,16 @@ button:focus-visible {
   text-align: left;
   cursor: pointer;
   border-radius: 32px;
+}
+
+/* A role with nothing to expand yet (no bullets) */
+.role-head.is-static {
+  cursor: default;
+}
+
+/* Leave the toggle's space empty so the text lines up with the rows above and below. */
+.role-head.is-static .role-meta {
+  padding-right: 38px;
 }
 
 .role-org {
@@ -851,6 +866,46 @@ button:focus-visible {
   font-weight: 600;
 }
 
+/* The title link covers the whole tile, so clicking anywhere opens the post. */
+.bento-link {
+  text-decoration: none;
+}
+
+.bento-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* The overlay makes the title's own focus ring the wrong shape, so ring the tile instead. */
+.bento-link:focus-visible {
+  outline: none;
+}
+
+.bento-tile:has(.bento-link:focus-visible) {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* Extra link under the date (the merged PR), sitting above the title's overlay */
+.bento-extra {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+.merge-icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
 .bento-title {
   margin-top: auto;
   padding-top: 28px;
@@ -1078,7 +1133,10 @@ button:focus-visible {
   .writing-title {
     margin: 32px 0 20px;
   }
+}
 
+/* Below this, half-width tiles are too narrow for "fingerprinting" and the PR pill, so posts stack in one column. */
+@media (max-width: 820px) {
   .bento {
     grid-template-columns: 1fr;
   }
@@ -1100,26 +1158,45 @@ button:focus-visible {
     max-width: none;
   }
 
-  /* Graphic sits up top on phones, text below it. */
+  /* Graphic sits up top, text below it. The boxes have a fixed height here, so the widths are capped at about
+     phone size. Otherwise, on a wider screen, the lens (sized by width) grows taller than its box and runs off the tile. */
   .art-nametag {
     top: 52px;
     right: -12px;
     bottom: auto;
-    width: 76%;
+    width: min(76%, 290px);
     height: 150px;
   }
 
   .art-wire {
+    --art-w: min(96%, 360px);
     top: 56px;
-    right: -22%;
+    right: calc(var(--art-w) * -0.23);
     bottom: auto;
-    width: 96%;
+    width: var(--art-w);
     height: 225px;
   }
 
   /* The packet pane is taller than the name tag, so this tile needs more room above its text. */
   .bento-tile.has-art:has(.art-wire) {
     min-height: 500px;
+  }
+
+  /* Move the graphic down past the PR pill under the date. */
+  .bento-tile:has(.bento-extra) .art-nametag {
+    top: 92px;
+  }
+
+  .bento-tile:has(.bento-extra) .art-wire {
+    top: 96px;
+  }
+
+  .bento-tile.has-art:has(.bento-extra) {
+    min-height: 430px;
+  }
+
+  .bento-tile.has-art:has(.art-wire):has(.bento-extra) {
+    min-height: 540px;
   }
 }
 
